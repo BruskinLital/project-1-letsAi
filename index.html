@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אינדקס פרויקטים</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s;
+        }
+
+        header p {
+            font-size: 1.5em;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .project-card:active {
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .card-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .card-header.git {
+            background: linear-gradient(135deg, #f05032 0%, #e82e2e 100%);
+        }
+
+        .card-header.stocks {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .card-header.protein {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .card-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .card-body h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .card-body ul {
+            list-style: none;
+            margin-right: 0;
+        }
+
+        .card-body li {
+            padding: 10px 0;
+            padding-right: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .card-body li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .card-footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+        }
+
+        .visit-btn {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .visit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .visit-btn.git {
+            background: linear-gradient(135deg, #f05032 0%, #e82e2e 100%);
+            box-shadow: 0 4px 15px rgba(240, 80, 50, 0.4);
+        }
+
+        .visit-btn.git:hover {
+            box-shadow: 0 6px 20px rgba(240, 80, 50, 0.6);
+        }
+
+        .visit-btn.stocks {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .visit-btn.stocks:hover {
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+        }
+
+        .visit-btn.protein {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            box-shadow: 0 4px 15px rgba(23, 162, 184, 0.4);
+        }
+
+        .visit-btn.protein:hover {
+            box-shadow: 0 6px 20px rgba(23, 162, 184, 0.6);
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .info-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .info-section p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            header p {
+                font-size: 1.2em;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card-header h2 {
+                font-size: 1.5em;
+            }
+
+            .card-icon {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 פרויקטים אינטראקטיביים</h1>
+            <p>אוסף של אתרים אינטראקטיביים ומדריכים</p>
+        </header>
+
+        <div class="projects-grid">
+            <!-- Git & GitHub Project -->
+            <a href="git-github.html" class="project-card">
+                <div class="card-header git">
+                    <span class="card-icon">📚</span>
+                    <h2>מדריך Git ו-GitHub</h2>
+                    <p>למד את היסודות של מערכת הבקרת גרסאות</p>
+                </div>
+                <div class="card-body">
+                    <h3>מה תמצא כאן:</h3>
+                    <ul>
+                        <li>הסבר מפורט על Git ו-GitHub</li>
+                        <li>פקודות בסיסיות עם דוגמאות</li>
+                        <li>תהליכי עבודה טיפוסיים</li>
+                        <li>דמואים אינטראקטיביים</li>
+                        <li>טבלאות השוואה והסברים</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <span class="visit-btn git">בואו נתחיל →</span>
+                </div>
+            </a>
+
+            <!-- Stocks Project -->
+            <a href="misharim.html" class="project-card">
+                <div class="card-header stocks">
+                    <span class="card-icon">📈</span>
+                    <h2>מעקב מניות ישראליות</h2>
+                    <p>ויזואליזציה אינטראקטיבית למעקב אחרי מניות</p>
+                </div>
+                <div class="card-body">
+                    <h3>תכונות:</h3>
+                    <ul>
+                        <li>מעקב אחרי מניות בבורסה הישראלית</li>
+                        <li>גרפים אינטראקטיביים בזמן אמת</li>
+                        <li>סטטיסטיקות מפורטות</li>
+                        <li>מניות פופולריות מהירות</li>
+                        <li>ממשק משתמש נוח וידידותי</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <span class="visit-btn stocks">צפה במניות →</span>
+                </div>
+            </a>
+
+            <!-- Protein Folding Project -->
+            <a href="protein_folding.html" class="project-card">
+                <div class="card-header protein">
+                    <span class="card-icon">🧬</span>
+                    <h2>קיפול חלבונים</h2>
+                    <p>ויזואליזציה תלת-ממדית של תהליך קיפול חלבונים</p>
+                </div>
+                <div class="card-body">
+                    <h3>מה באתר:</h3>
+                    <ul>
+                        <li>אנימציה תלת-ממדית אינטראקטיבית</li>
+                        <li>בקרת מהירות וסגנונות תצוגה</li>
+                        <li>מעקב אחרי שלבי הקיפול</li>
+                        <li>מידע על אנרגיה וזמן</li>
+                        <li>ממשק תלת-ממדי מתקדם</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <span class="visit-btn protein">צפה באנימציה →</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="info-section">
+            <h2>👋 ברוכים הבאים!</h2>
+            <p>
+                זהו אוסף של פרויקטים אינטראקטיביים המשלבים טכנולוגיות מתקדמות עם ממשק משתמש ידידותי.
+                כל פרויקט הוא עצמאי וניתן לפתיחה ישירה בדפדפן. לחצו על כל כרטיס כדי לחקור את הפרויקט.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

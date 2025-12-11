@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מה זה Git ו-GitHub?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateX(5px);
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            color: #666;
+        }
+
+        .tab:hover {
+            background: #e8e8e8;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .section ul {
+            margin-right: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .code-block code {
+            font-size: 1em;
+        }
+
+        .command {
+            color: #a8e6cf;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .interactive-demo {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed #667eea;
+        }
+
+        .demo-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+
+        .demo-button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .demo-button:active {
+            transform: scale(0.95);
+        }
+
+        .demo-output {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 50px;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+
+        .demo-output.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: right;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-left: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .benefit-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← חזרה לאינדקס</a>
+            <h1><span class="icon">📚</span> מדריך Git ו-GitHub</h1>
+            <p>למד את היסודות של מערכת הבקרת גרסאות הפופולרית ביותר בעולם</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('git')">מה זה Git?</button>
+            <button class="tab" onclick="switchTab('github')">מה זה GitHub?</button>
+            <button class="tab" onclick="switchTab('commands')">פקודות בסיסיות</button>
+            <button class="tab" onclick="switchTab('workflow')">תהליך העבודה</button>
+        </div>
+
+        <div class="content">
+            <!-- Git Tab -->
+            <div id="git" class="tab-content active">
+                <div class="section">
+                    <h2>מה זה Git? <span class="icon">⚡</span></h2>
+                    <p>
+                        <span class="highlight">Git</span> היא מערכת בקרת גרסאות (Version Control System) מבוזרת, 
+                        שפותחה על ידי לינוס טורוולדס (יוצר Linux) בשנת 2005. 
+                        Git מאפשרת לך לעקוב אחר שינויים בקוד שלך, לחזור לגרסאות קודמות, 
+                        ולעבוד בשיתוף פעולה עם מפתחים אחרים.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h3>למה Git חשוב?</h3>
+                    <ul>
+                        <li><strong>היסטוריה מלאה:</strong> כל שינוי בקוד נשמר עם תאריך, מחבר והודעה</li>
+                        <li><strong>גיבוי אוטומטי:</strong> כל פעם שאתה שומר שינויים, אתה יוצר גיבוי</li>
+                        <li><strong>עבודה משותפת:</strong> מספר מפתחים יכולים לעבוד על אותו פרויקט בלי להפריע זה לזה</li>
+                        <li><strong>חזרה אחורה:</strong> אפשר לחזור לכל גרסה קודמת של הקוד</li>
+                        <li><strong>ענפים (Branches):</strong> אפשר לעבוד על תכונות חדשות בלי להשפיע על הקוד הראשי</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>איך Git עובד?</h3>
+                    <p>
+                        Git שומרת את כל המידע בתיקייה מיוחדת בשם <code>.git</code> בתוך הפרויקט שלך. 
+                        כל פעם שאתה מבצע "commit" (שמירה), Git יוצרת "snapshot" (תמונת מצב) של כל הקבצים 
+                        בפרויקט באותו רגע. כך אפשר לחזור לכל snapshot בכל זמן.
+                    </p>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>דמו אינטראקטיבי: איך Git שומרת שינויים</h3>
+                    <p>לחץ על הכפתורים כדי לראות איך Git עובדת:</p>
+                    <button class="demo-button" onclick="showDemo('init')">git init - יצירת מאגר חדש</button>
+                    <button class="demo-button" onclick="showDemo('add')">git add - הוספת קבצים</button>
+                    <button class="demo-button" onclick="showDemo('commit')">git commit - שמירת שינויים</button>
+                    <button class="demo-button" onclick="showDemo('status')">git status - מצב הנוכחי</button>
+                    <div id="demo-output" class="demo-output"></div>
+                </div>
+
+                <div class="section">
+                    <h3>מושגים חשובים ב-Git:</h3>
+                    <ul>
+                        <li><strong>Repository (מאגר):</strong> התיקייה שבה Git עוקבת אחר השינויים</li>
+                        <li><strong>Commit (שמירה):</strong> נקודת זמן שבה שומרים את השינויים</li>
+                        <li><strong>Branch (ענף):</strong> עותק נפרד של הקוד לעבודה על תכונה מסוימת</li>
+                        <li><strong>Merge (מיזוג):</strong> איחוד שינויים מענף אחד לאחר</li>
+                        <li><strong>Clone (העתקה):</strong> העתקת מאגר מהאינטרנט למחשב שלך</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GitHub Tab -->
+            <div id="github" class="tab-content">
+                <div class="section">
+                    <h2>מה זה GitHub? <span class="icon">🐙</span></h2>
+                    <p>
+                        <span class="highlight">GitHub</span> הוא שירות אירוח (hosting) מבוסס ענן למאגרי Git. 
+                        במילים פשוטות, זה כמו "Google Drive" לקוד. GitHub מאפשר לך:
+                    </p>
+                    <ul>
+                        <li>לשמור את הקוד שלך בענן</li>
+                        <li>לשתף את הקוד שלך עם אחרים</li>
+                        <li>לעבוד בשיתוף פעולה על פרויקטים</li>
+                        <li>להציג את הפרויקטים שלך לעולם</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>Git vs GitHub - מה ההבדל?</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Git</th>
+                                <th>GitHub</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>תוכנה מקומית במחשב שלך</td>
+                                <td>שירות ענן באינטרנט</td>
+                            </tr>
+                            <tr>
+                                <td>עובדת גם בלי אינטרנט</td>
+                                <td>דורשת חיבור לאינטרנט</td>
+                            </tr>
+                            <tr>
+                                <td>מנהלת את הקוד שלך</td>
+                                <td>מארחת את הקוד שלך</td>
+                            </tr>
+                            <tr>
+                                <td>חינמית ופתוחה</td>
+                                <td>יש גרסה חינמית וגרסה בתשלום</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3>תכונות מרכזיות של GitHub:</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <h4>📂 Repositories</h4>
+                            <p>מאגרים ציבוריים או פרטיים לפרויקטים שלך</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4>🔀 Pull Requests</h4>
+                            <p>בקשות למיזוג שינויים לפרויקט</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4>🐛 Issues</h4>
+                            <p>מערכת מעקב אחר באגים ותכונות</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4>👥 Collaboration</h4>
+                            <p>עבודה משותפת עם מפתחים מכל העולם</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4>📊 Insights</h4>
+                            <p>סטטיסטיקות וניתוחים על הפרויקט</p>
+                        </div>
+                        <div class="benefit-card">
+                            <h4>🌐 GitHub Pages</h4>
+                            <p>אירוח חינמי לאתרים סטטיים</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>למה להשתמש ב-GitHub?</h3>
+                    <ul>
+                        <li><strong>גיבוי בענן:</strong> הקוד שלך נשמר במקום בטוח</li>
+                        <li><strong>תיקיית עבודה:</strong> גישה לקוד מכל מחשב</li>
+                        <li><strong>תיקיית עבודה:</strong> בניית תיקיית עבודה מקצועית</li>
+                        <li><strong>קוד פתוח:</strong> תרומה לפרויקטים קוד פתוח</li>
+                        <li><strong>למידה:</strong> צפייה בקוד של מפתחים מנוסים</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Commands Tab -->
+            <div id="commands" class="tab-content">
+                <div class="section">
+                    <h2>פקודות Git בסיסיות <span class="icon">⌨️</span></h2>
+                    <p>הנה הפקודות החשובות ביותר שכל מפתח צריך לדעת:</p>
+                </div>
+
+                <div class="section">
+                    <h3>התחלה</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git init</span><br>
+                            <span style="color: #888;"># יוצר מאגר Git חדש בתיקייה הנוכחית</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>בדיקת מצב</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git status</span><br>
+                            <span style="color: #888;"># מציג את מצב הקבצים (מה שונה, מה חדש, וכו')</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>הוספת קבצים</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git add .</span><br>
+                            <span style="color: #888;"># מוסיף את כל הקבצים לשינויים</span><br><br>
+                            <span class="command">git add index.html</span><br>
+                            <span style="color: #888;"># מוסיף קובץ ספציפי</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>שמירת שינויים (Commit)</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git commit -m "הוספתי דף הבית"</span><br>
+                            <span style="color: #888;"># שומר את השינויים עם הודעה</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>עבודה עם GitHub</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git clone https://github.com/username/repo.git</span><br>
+                            <span style="color: #888;"># מעתיק מאגר מ-GitHub למחשב שלך</span><br><br>
+                            <span class="command">git push</span><br>
+                            <span style="color: #888;"># שולח את השינויים שלך ל-GitHub</span><br><br>
+                            <span class="command">git pull</span><br>
+                            <span style="color: #888;"># מוריד שינויים מ-GitHub למחשב שלך</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>ענפים (Branches)</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git branch</span><br>
+                            <span style="color: #888;"># מציג את כל הענפים</span><br><br>
+                            <span class="command">git branch new-feature</span><br>
+                            <span style="color: #888;"># יוצר ענף חדש</span><br><br>
+                            <span class="command">git checkout new-feature</span><br>
+                            <span style="color: #888;"># עובר לענף אחר</span><br><br>
+                            <span class="command">git merge new-feature</span><br>
+                            <span style="color: #888;"># ממזג ענף לענף הנוכחי</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>היסטוריה</h3>
+                    <div class="code-block">
+                        <code>
+                            <span class="command">git log</span><br>
+                            <span style="color: #888;"># מציג את כל ה-commits</span><br><br>
+                            <span class="command">git log --oneline</span><br>
+                            <span style="color: #888;"># מציג commits בקיצור</span>
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Tab -->
+            <div id="workflow" class="tab-content">
+                <div class="section">
+                    <h2>תהליך עבודה טיפוסי <span class="icon">🔄</span></h2>
+                    <p>הנה איך מפתחים משתמשים ב-Git ו-GitHub בעבודה יומיומית:</p>
+                </div>
+
+                <div class="section">
+                    <h3>תרחיש 1: התחלת פרויקט חדש</h3>
+                    <ol style="margin-right: 30px; line-height: 2;">
+                        <li>יוצר תיקייה חדשה לפרויקט</li>
+                        <li>פותח את התיקייה בטרמינל</li>
+                        <li>מריץ <code>git init</code> כדי להתחיל מאגר Git</li>
+                        <li>יוצר את הקבצים הראשונים</li>
+                        <li>מריץ <code>git add .</code> כדי להוסיף את הקבצים</li>
+                        <li>מריץ <code>git commit -m "Initial commit"</code> כדי לשמור</li>
+                        <li>יוצר מאגר חדש ב-GitHub</li>
+                        <li>מריץ <code>git push</code> כדי להעלות את הקוד</li>
+                    </ol>
+                </div>
+
+                <div class="section">
+                    <h3>תרחיש 2: עבודה על תכונה חדשה</h3>
+                    <ol style="margin-right: 30px; line-height: 2;">
+                        <li>יוצר ענף חדש: <code>git checkout -b new-feature</code></li>
+                        <li>עובד על התכונה החדשה</li>
+                        <li>שומר שינויים: <code>git add .</code> ואז <code>git commit -m "הוספתי תכונה חדשה"</code></li>
+                        <li>כשסיימת, עובר לענף הראשי: <code>git checkout main</code></li>
+                        <li>ממזג את הענף: <code>git merge new-feature</code></li>
+                        <li>שולח ל-GitHub: <code>git push</code></li>
+                    </ol>
+                </div>
+
+                <div class="section">
+                    <h3>תרחיש 3: עבודה על פרויקט קיים</h3>
+                    <ol style="margin-right: 30px; line-height: 2;">
+                        <li>מעתיק את הפרויקט: <code>git clone [URL]</code></li>
+                        <li>מוריד שינויים עדכניים: <code>git pull</code></li>
+                        <li>עושה שינויים בקוד</li>
+                        <li>שומר: <code>git add .</code> ואז <code>git commit -m "תיאור השינויים"</code></li>
+                        <li>שולח את השינויים: <code>git push</code></li>
+                    </ol>
+                </div>
+
+                <div class="section">
+                    <h3>תהליך עבודה משותף (Collaboration)</h3>
+                    <p>כשעובדים בצוות על GitHub:</p>
+                    <ol style="margin-right: 30px; line-height: 2;">
+                        <li>כל מפתח יוצר ענף משלו</li>
+                        <li>עובד על התכונה שלו בענף</li>
+                        <li>יוצר Pull Request ב-GitHub</li>
+                        <li>מבקרים אחרים בודקים את הקוד</li>
+                        <li>אם הכל בסדר, ממזגים את השינויים</li>
+                        <li>כולם מורידים את השינויים החדשים: <code>git pull</code></li>
+                    </ol>
+                </div>
+
+                <div class="interactive-demo">
+                    <h3>תרגול: נסה את התהליך</h3>
+                    <p>לחץ על הכפתורים לפי הסדר כדי לראות תהליך עבודה מלא:</p>
+                    <button class="demo-button" onclick="showWorkflow('step1')">שלב 1: יצירת מאגר</button>
+                    <button class="demo-button" onclick="showWorkflow('step2')">שלב 2: הוספת קבצים</button>
+                    <button class="demo-button" onclick="showWorkflow('step3')">שלב 3: שמירה</button>
+                    <button class="demo-button" onclick="showWorkflow('step4')">שלב 4: שליחה ל-GitHub</button>
+                    <div id="workflow-output" class="demo-output"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎓 למדת את היסודות של Git ו-GitHub! עכשיו תתחיל להשתמש בהם בפרויקטים שלך</p>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // הסתר את כל התוכן
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // הסתר את כל הטאבים
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // הצג את התוכן הנבחר
+            document.getElementById(tabName).classList.add('active');
+
+            // סמן את הטאב הנבחר
+            event.target.classList.add('active');
+        }
+
+        function showDemo(type) {
+            const output = document.getElementById('demo-output');
+            output.classList.add('show');
+
+            const demos = {
+                init: {
+                    title: 'git init',
+                    content: `$ git init
+Initialized empty Git repository in /path/to/your/project/.git/
+
+✅ מאגר Git חדש נוצר בהצלחה!
+עכשיו Git עוקבת אחר כל השינויים בתיקייה הזו.`
+                },
+                add: {
+                    title: 'git add',
+                    content: `$ git add index.html
+$ git add .
+
+✅ הקבצים נוספו ל-"staging area"
+זה אומר ש-Git מוכנה לשמור את השינויים האלה.`
+                },
+                commit: {
+                    title: 'git commit',
+                    content: `$ git commit -m "הוספתי דף הבית"
+
+[main a1b2c3d] הוספתי דף הבית
+ 1 file changed, 50 insertions(+)
+ create mode 100644 index.html
+
+✅ השינויים נשמרו בהצלחה!
+עכשיו יש לך snapshot של הקוד בנקודת הזמן הזו.`
+                },
+                status: {
+                    title: 'git status',
+                    content: `$ git status
+
+On branch main
+Changes not staged for commit:
+  modified:   index.html
+
+Untracked files:
+  style.css
+
+✅ זה מציג את מצב הקבצים שלך:
+- קבצים ששונו
+- קבצים חדשים שלא נעקבו
+- קבצים שמוכנים לשמירה`
+                }
+            };
+
+            const demo = demos[type];
+            output.innerHTML = `
+                <h4 style="color: #667eea; margin-bottom: 10px;">${demo.title}</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; direction: ltr; text-align: left;">${demo.content}</pre>
+            `;
+        }
+
+        function showWorkflow(step) {
+            const output = document.getElementById('workflow-output');
+            output.classList.add('show');
+
+            const steps = {
+                step1: {
+                    title: 'שלב 1: יצירת מאגר',
+                    content: `$ mkdir my-project
+$ cd my-project
+$ git init
+
+✅ יצרת מאגר Git חדש!
+עכשיו Git עוקבת אחר השינויים בפרויקט שלך.`
+                },
+                step2: {
+                    title: 'שלב 2: הוספת קבצים',
+                    content: `$ echo "# My Project" > README.md
+$ git add README.md
+$ git add .
+
+✅ הקבצים נוספו ל-staging area!
+Git מוכנה לשמור את הקבצים האלה.`
+                },
+                step3: {
+                    title: 'שלב 3: שמירה (Commit)',
+                    content: `$ git commit -m "Initial commit: added README"
+
+[main abc123] Initial commit: added README
+ 1 file changed, 1 insertion(+)
+
+✅ השינויים נשמרו!
+עכשיו יש לך snapshot של הקוד.`
+                },
+                step4: {
+                    title: 'שלב 4: שליחה ל-GitHub',
+                    content: `$ git remote add origin https://github.com/username/my-project.git
+$ git push -u origin main
+
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), done.
+
+✅ הקוד נשלח ל-GitHub בהצלחה!
+עכשיו הקוד שלך זמין בענן וניתן לשתף אותו.`
+                }
+            };
+
+            const workflowStep = steps[step];
+            output.innerHTML = `
+                <h4 style="color: #667eea; margin-bottom: 10px;">${workflowStep.title}</h4>
+                <pre style="background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; direction: ltr; text-align: left;">${workflowStep.content}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>
